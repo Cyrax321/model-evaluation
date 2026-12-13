@@ -1,0 +1,131 @@
+{
+  "model": "Cyrax321/MIEU-M1-Mini (FP16 weights)",
+  "device": "cpu",
+  "cases": [
+    {
+      "case": "schema_validity_x3",
+      "samples": [
+        {
+          "output_head": "<think>\nOkay, let's see. The user moved from Austin to Seattle last week. I need to create a JSON object for their new memory. The keys are subject, predicate, object, valid_from, valid_to, status. \n\nFirst, the subject is the user, which is \"user\". The predicate here is \"moved_to\", the object is \"Seattle\", valid_from is the date last week, which is 2026-01-15. The status should be \"superseded\" because they moved from Austin to Seattle, which was previously their location. \n\nI need to make sure all the dates are in ISO format. The original move was from Austin to Seattle, so the new entry super",
+          "seconds": 29.41,
+          "tokens": 273,
+          "tok_per_s": 9.3,
+          "json_parsed": true,
+          "parsed": {
+            "subject": "user",
+            "predicate": "moved_to",
+            "object": "Seattle",
+            "valid_from": "2026-01-15",
+            "valid_to": null,
+            "status": "superseded"
+          },
+          "keys_present": {
+            "subject": true,
+            "predicate": true,
+            "object": true,
+            "valid_from": true,
+            "valid_to": true,
+            "status": true
+          },
+          "all_keys": true,
+          "status_in_enum": true,
+          "respects_move": true,
+          "supersedes_austin": true
+        },
+        {
+          "output_head": "<think>\nOkay, let's see. The user moved from Austin to Seattle last week. I need to create a JSON object for their new memory. The keys are subject, predicate, object, valid_from, valid_to, status. \n\nFirst, the subject is the user, which is \"user\". The predicate here is \"moved_to\", the object is \"Seattle\", valid_from is the date last week, which is 2026-01-15. The status should be \"superseded\" because they moved from Austin to Seattle, which was previously their location. \n\nI need to make sure all the dates are in ISO format. The original move was from Austin to Seattle, so the new entry super",
+          "seconds": 33.96,
+          "tokens": 273,
+          "tok_per_s": 8.0,
+          "json_parsed": true,
+          "parsed": {
+            "subject": "user",
+            "predicate": "moved_to",
+            "object": "Seattle",
+            "valid_from": "2026-01-15",
+            "valid_to": null,
+            "status": "superseded"
+          },
+          "keys_present": {
+            "subject": true,
+            "predicate": true,
+            "object": true,
+            "valid_from": true,
+            "valid_to": true,
+            "status": true
+          },
+          "all_keys": true,
+          "status_in_enum": true,
+          "respects_move": true,
+          "supersedes_austin": true
+        },
+        {
+          "output_head": "<think>\nOkay, let's see. The user moved from Austin to Seattle last week. I need to create a JSON object for their new memory. The keys are subject, predicate, object, valid_from, valid_to, status. \n\nFirst, the subject is the user, which is \"user\". The predicate here is \"moved_to\", the object is \"Seattle\", valid_from is the date last week, which is 2026-01-15. The status should be \"superseded\" because they moved from Austin to Seattle, which was previously their location. \n\nI need to make sure all the dates are in ISO format. The original move was from Austin to Seattle, so the new entry super",
+          "seconds": 42.47,
+          "tokens": 273,
+          "tok_per_s": 6.4,
+          "json_parsed": true,
+          "parsed": {
+            "subject": "user",
+            "predicate": "moved_to",
+            "object": "Seattle",
+            "valid_from": "2026-01-15",
+            "valid_to": null,
+            "status": "superseded"
+          },
+          "keys_present": {
+            "subject": true,
+            "predicate": true,
+            "object": true,
+            "valid_from": true,
+            "valid_to": true,
+            "status": true
+          },
+          "all_keys": true,
+          "status_in_enum": true,
+          "respects_move": true,
+          "supersedes_austin": true
+        }
+      ]
+    },
+    {
+      "case": "general_chat",
+      "samples": [
+        {
+          "output_head": "<think>\nOkay, the user wants a simple explanation of quantum computing in two sentences. Let me start by recalling what I know. Quantum computing uses qubits instead of classical bits. Qubits can be 0 or 1, but they can be entangled. That's a key point. Then, it's super fast because of entanglement. I need to make sure the sentences are concise and clear. Let me check again. Yes, that should work. Alright, time to put it all together.\n</think>\n\nQuantum computing uses qubits instead of classical bits to perform complex calculations faster. Qubits can be entangled, allowing them to solve problem",
+          "seconds": 20.62,
+          "tokens": 141,
+          "tok_per_s": 6.8
+        }
+      ]
+    },
+    {
+      "case": "arithmetic",
+      "samples": [
+        {
+          "output_head": "<think>\nOkay, so I need to calculate 84 multiplied by 3 divided by 2. Let me think about how to approach this. First, I remember that when you multiply and divide, you can do them in any order, right? So maybe I can simplify the expression first. Let me write it out: 84 * 3 / 2. \n\nHmm, 84 divided by 2 first. Let me do that. 84 divided by 2 is 42. Then, 42 multiplied by 3. Wait, 42 times 3 is 126. So the answer should be 126. Let me check again. 84 divided by 2 is 42, and 42 times 3 is 126. Yeah, that seems right. I don't think I made any mistakes here. Maybe I can verify it another way. \n\nAlte",
+          "seconds": 33.15,
+          "tokens": 269,
+          "tok_per_s": 8.1
+        }
+      ]
+    },
+    {
+      "case": "identity",
+      "samples": [
+        {
+          "output_head": "<think>\nOkay, the user said \"Hi, what can you help me with?\" I need to respond in a friendly and helpful way. Let me think about the best way to approach this.\n\nFirst, I should acknowledge their greeting. Maybe say \"Hello!\" to be polite. Then, offer assistance. I can say something like, \"I'm here to help you with anything!\" That's friendly and open-ended.\n\nI should make sure to keep the tone positive and approachable. Maybe add a line about being available at any time. That way, the user knows I'm here to help. \n\nI don't want to assume anything. I should just respond with a simple and friendly",
+          "seconds": 22.33,
+          "tokens": 219,
+          "tok_per_s": 9.8
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "schema_valid_rate": 1.0,
+    "n_schema_samples": 3,
+    "any_respects_move": true,
+    "any_supersedes_austin": true
+  }
+}
