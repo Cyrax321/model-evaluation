@@ -1,0 +1,11 @@
+.venv/
+models/
+.hf_cache/
+gh-edit/
+calibron-src/
+calibron.tar.gz
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+results/*.tmp
