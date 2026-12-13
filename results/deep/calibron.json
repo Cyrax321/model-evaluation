@@ -1,0 +1,39 @@
+{
+  "protocol": "mujoco/hopper/medium-v0, seed=42 split, target_return=3600",
+  "windows_evaluated": 0,
+  "models": {
+    "calibron-d1-nano": {
+      "closed_loop_authors_protocol": {
+        "rollout_mean_return": 3484.004966377432,
+        "rollout_std_return": 294.58773960009603,
+        "rollout_mean_length": 949.6,
+        "rollout_episodes": 10.0
+      }
+    },
+    "calibron-d1-small": {
+      "closed_loop_authors_protocol": {
+        "rollout_mean_return": 3574.0114325131553,
+        "rollout_std_return": 13.659598942722035,
+        "rollout_mean_length": 1000.0,
+        "rollout_episodes": 10.0
+      },
+      "published_reference": {
+        "model_type": "calibron",
+        "params": 2265228,
+        "nll": -1.2817274682601172,
+        "mean_uncertainty": 0.22346067428588867,
+        "mse": 0.057463426142930984,
+        "mae": 0.17075471580028534,
+        "noisy_mse": 0.07726708169119557,
+        "noisy_uncertainty": 0.22396329888521907,
+        "median_latency_ms": 4.828816999861374,
+        "p95_latency_ms": 6.076220449858735,
+        "device": "cuda",
+        "rollout_mean_return": 3574.1371132187355,
+        "rollout_std_return": 14.351677400522924,
+        "rollout_mean_length": 1000.0,
+        "rollout_episodes": 10.0
+      }
+    }
+  }
+}
