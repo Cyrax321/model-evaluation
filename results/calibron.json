@@ -1,0 +1,112 @@
+{
+  "calibron-d1-nano": {
+    "model": "calibron-d1-nano",
+    "config": {
+      "model_type": "calibron",
+      "state_dim": 11,
+      "action_dim": 3,
+      "is_discrete": false,
+      "d_model": 96,
+      "n_layers": 2,
+      "n_heads": 4,
+      "d_ff": 256,
+      "context_len": 20,
+      "dropout": 0.1,
+      "capacity_ratio": 0.75,
+      "use_gating": true,
+      "use_adaptive_depth": true,
+      "use_expectile": true,
+      "use_dynamics": true,
+      "log_std_min": -5.0,
+      "log_std_max": 2.0
+    },
+    "scaler_keys": [
+      "mean",
+      "std"
+    ],
+    "num_tensors": 52,
+    "total_params_from_weights": 348682,
+    "tensor_keys_sample": [
+      "action_head.log_std_head.bias",
+      "action_head.log_std_head.weight",
+      "action_head.mean_head.bias",
+      "action_head.mean_head.weight",
+      "blocks.0.attn.out_proj.weight",
+      "blocks.0.attn.qkv.weight",
+      "blocks.0.mlp.w_down.weight",
+      "blocks.0.mlp.w_gate.weight",
+      "blocks.0.mlp.w_up.weight",
+      "blocks.0.norm1.weight",
+      "blocks.0.norm2.weight",
+      "blocks.0.router.bias"
+    ],
+    "dtypes_seen": [
+      "F32"
+    ],
+    "open_loop_probe": "needs calibron package + torch (see README)"
+  },
+  "calibron-d1-small": {
+    "model": "calibron-d1-small",
+    "config": {
+      "model_type": "calibron",
+      "state_dim": 11,
+      "action_dim": 3,
+      "is_discrete": false,
+      "d_model": 192,
+      "n_layers": 4,
+      "n_heads": 4,
+      "d_ff": 512,
+      "context_len": 20,
+      "dropout": 0.1,
+      "capacity_ratio": 0.75,
+      "use_gating": true,
+      "use_adaptive_depth": true,
+      "use_expectile": true,
+      "use_dynamics": true,
+      "log_std_min": -5.0,
+      "log_std_max": 2.0
+    },
+    "scaler_keys": [
+      "mean",
+      "std"
+    ],
+    "num_tensors": 70,
+    "total_params_from_weights": 2265228,
+    "tensor_keys_sample": [
+      "action_head.log_std_head.bias",
+      "action_head.log_std_head.weight",
+      "action_head.mean_head.bias",
+      "action_head.mean_head.weight",
+      "blocks.0.attn.out_proj.weight",
+      "blocks.0.attn.qkv.weight",
+      "blocks.0.mlp.w_down.weight",
+      "blocks.0.mlp.w_gate.weight",
+      "blocks.0.mlp.w_up.weight",
+      "blocks.0.norm1.weight",
+      "blocks.0.norm2.weight",
+      "blocks.0.router.bias"
+    ],
+    "dtypes_seen": [
+      "F32"
+    ],
+    "open_loop_probe": "needs calibron package + torch (see README)",
+    "published_eval_calibron": {
+      "model_type": "calibron",
+      "params": 2265228,
+      "nll": -1.2817274682601172,
+      "mean_uncertainty": 0.22346067428588867,
+      "mse": 0.057463426142930984,
+      "mae": 0.17075471580028534,
+      "noisy_mse": 0.07726708169119557,
+      "noisy_uncertainty": 0.22396329888521907,
+      "median_latency_ms": 4.828816999861374,
+      "p95_latency_ms": 6.076220449858735,
+      "device": "cuda",
+      "rollout_mean_return": 3574.1371132187355,
+      "rollout_std_return": 14.351677400522924,
+      "rollout_mean_length": 1000.0,
+      "rollout_episodes": 10.0
+    }
+  },
+  "closed_loop": "unavailable: ModuleNotFoundError: No module named 'gymnasium'"
+}
