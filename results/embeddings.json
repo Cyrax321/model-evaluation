@@ -1,0 +1,144 @@
+{
+  "riea-r1-small": {
+    "model": "riea-r1-small",
+    "onnx": "onnx/riea-r1-small-fp32.onnx",
+    "inputs": [
+      {
+        "name": "input_ids",
+        "shape": [
+          "batch_size",
+          "sequence_length"
+        ],
+        "type": "tensor(int64)"
+      },
+      {
+        "name": "attention_mask",
+        "shape": [
+          "batch_size",
+          "sequence_length"
+        ],
+        "type": "tensor(int64)"
+      }
+    ],
+    "outputs_meta": [
+      {
+        "name": "embeddings",
+        "shape": [
+          "batch_size",
+          384
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "raw_output_shapes": [
+      [
+        5,
+        384
+      ]
+    ],
+    "finite": true,
+    "ms_per_text": 208.67,
+    "embedding_dim": 384,
+    "norms": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "cosines": {
+      "q0-doc1": 0.3776,
+      "q4-doc3": 0.5096,
+      "q0-cat": 0.3792,
+      "q4-cat": 0.428,
+      "q0-doc1@384": 0.3776,
+      "q0-doc1@256": 0.3765,
+      "q0-doc1@128": 0.3905
+    },
+    "relevant_beats_unrelated": false
+  },
+  "MIEU-M1-Nano": {
+    "model": "MIEU-M1-Nano",
+    "onnx": "onnx-int8/mieu_m1_nano_encode_fp32.onnx",
+    "inputs": [
+      {
+        "name": "input_ids",
+        "shape": [
+          "batch",
+          "seq"
+        ],
+        "type": "tensor(int64)"
+      },
+      {
+        "name": "attention_mask",
+        "shape": [
+          "batch",
+          "seq"
+        ],
+        "type": "tensor(int64)"
+      }
+    ],
+    "outputs_meta": [
+      {
+        "name": "admission_logit",
+        "shape": [
+          "batch"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "embedding",
+        "shape": [
+          "batch",
+          256
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "raw_output_shapes": [
+      [
+        5
+      ],
+      [
+        5,
+        256
+      ]
+    ],
+    "finite": true,
+    "ms_per_text": 179.39,
+    "embedding_dim": 256,
+    "norms": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "cosines": {
+      "q0-doc1": 0.6856,
+      "q4-doc3": 0.4769,
+      "q0-cat": 0.4964,
+      "q4-cat": 0.3602
+    },
+    "relevant_beats_unrelated": true
+  },
+  "MIEU-M1-Nano-extra-heads": {
+    "onnx-int8/mieu_m1_nano_conflict_fp32.onnx": {
+      "inputs": [
+        "input_ids",
+        "attention_mask"
+      ],
+      "outputs": [
+        "conflict_logit"
+      ]
+    },
+    "onnx-int8/mieu_m1_nano_state_gate.onnx": {
+      "inputs": [
+        "state_features"
+      ],
+      "outputs": [
+        "write_logit"
+      ]
+    }
+  }
+}
