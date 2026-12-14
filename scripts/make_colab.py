@@ -40,10 +40,14 @@ import os, subprocess
 
 REPO = "https://github.com/Cyrax321/model-evaluation.git"
 DEST = "/content/eval"
+# IMPORTANT: never rm -rf the cwd while the kernel sits inside it
+# (getcwd then fails and git clone dies silently). Move out first.
+os.chdir("/content")
 if not os.path.exists(os.path.join(DEST, "scripts/deep/eval_riea.py")):
     subprocess.run(["rm", "-rf", DEST], check=False)
-    print(subprocess.run(["git", "clone", "--depth", "1", REPO, DEST],
-                         capture_output=True, text=True).stdout)
+    r = subprocess.run(["git", "clone", "--depth", "1", REPO, DEST],
+                       capture_output=True, text=True)
+    print(r.stdout); print(r.stderr); print("clone RC:", r.returncode)
 os.chdir(DEST)
 print("cwd:", os.getcwd())
 print("scripts exists:", os.path.exists("scripts/deep/eval_riea.py"))
