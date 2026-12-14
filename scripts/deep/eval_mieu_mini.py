@@ -82,13 +82,6 @@ def main():
     ap.add_argument("--repeat-schema", type=int, default=3)
     args = ap.parse_args()
     weights = MODEL_DIR / "model.safetensors"
-    if not weights.exists():
-        msg = {"error": "MIEU-M1-Mini FP16 safetensors missing (1.19 GB)",
-               "fix": ".venv/bin/python scripts/download_unquantized.py MIEU-M1-Mini"}
-        print(json.dumps(msg, indent=2))
-        (RESULTS / "mieu_mini.json").write_text(json.dumps(msg, indent=2))
-        return
-
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
     import sys as _sys
@@ -98,6 +91,7 @@ def main():
     # Auto-download unquantized FP16 weights if missing (Colab fresh VMs).
     if not weights.exists():
         print("downloading MIEU-Mini FP16 safetensors from HF ...", flush=True)
+        MODEL_DIR.mkdir(parents=True, exist_ok=True)
         for f in ["model.safetensors", "config.json", "generation_config.json",
                   "chat_template.jinja", "tokenizer.json", "tokenizer_config.json"]:
             ensure_local_file("Cyrax321/MIEU-M1-Mini", f, str(MODEL_DIR))

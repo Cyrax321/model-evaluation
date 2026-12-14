@@ -141,12 +141,22 @@ def main():
         import torch  # noqa: F401
         from calibron.inference import DecisionPredictor
     except Exception as e:
-        msg = {"error": f"calibron package / torch unavailable: {type(e).__name__}: {e}",
-               "fix": "clone https://github.com/Cyrax321/calibron, pip install -e . "
-                      "+ pip install gymnasium mujoco minari torch (into .venv)"}
-        print(json.dumps(msg, indent=2))
-        (RESULTS / "calibron.json").write_text(json.dumps(msg, indent=2))
-        return
+        # Self-heal on Colab: package lives in ../calibron-src/src (src layout).
+        import sys as _sys
+        from pathlib import Path as _P
+        for cand in (_P("/content/calibron-src/src"), ROOT / "calibron-src" / "src",
+                     ROOT.parent / "calibron-src" / "src"):
+            if (cand / "calibron").is_dir() and str(cand) not in _sys.path:
+                _sys.path.insert(0, str(cand))
+        try:
+            from calibron.inference import DecisionPredictor  # noqa: F401
+        except Exception:
+            msg = {"error": f"calibron package / torch unavailable: {type(e).__name__}: {e}",
+                   "fix": "pip install -e /content/calibron-src (src-layout: needs src/ on sys.path; "
+                          "eval_calibron.py now auto-adds /content/calibron-src/src)"}
+            print(json.dumps(msg, indent=2))
+            (RESULTS / "calibron.json").write_text(json.dumps(msg, indent=2))
+            return
 
     windows = []
     open_loop_note = None
@@ -169,6 +179,17 @@ def main():
     for name in args.models.split(","):
         name = name.strip()
         base = ROOT / "models" / name
+        if not (base / "model.safetensors").exists():
+            print(f"downloading {name} weights from HF ...", flush=True)
+            try:
+                import sys as _s2
+                _s2.path.insert(0, str(Path(__file__).parent))
+                from _env import ensure_local_file as _elf
+                base.mkdir(parents=True, exist_ok=True)
+                for _f in ["model.safetensors", "config.json", "scaler.json"]:
+                    _elf(f"Cyrax321/{name}", _f, str(base))
+            except Exception as _e:
+                print(f"  download failed: {_e}")
         print(f"== {name} ==", flush=True)
         try:
             pred = DecisionPredictor.from_pretrained(str(base))
