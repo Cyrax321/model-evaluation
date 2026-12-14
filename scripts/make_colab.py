@@ -36,16 +36,19 @@ print(subprocess.run([sys.executable, "-c", "import onnxruntime as ort; print('O
 """
 
 CLONE = r"""#@title 0) Get the code into /content/eval (run this first)
-# Option A — clone this eval repo if you pushed it to GitHub:
-# !git clone https://github.com/Cyrax321/<eval-repo> /content/eval && %cd /content/eval
-# Option B — upload the `scripts/` folder + this notebook via the Colab Files pane into /content/eval/scripts/, then:
-import os
-os.makedirs("/content/eval", exist_ok=True)
-os.chdir("/content/eval")
+import os, subprocess
+
+REPO = "https://github.com/Cyrax321/model-evaluation.git"
+DEST = "/content/eval"
+if not os.path.exists(os.path.join(DEST, "scripts/deep/eval_riea.py")):
+    subprocess.run(["rm", "-rf", DEST], check=False)
+    print(subprocess.run(["git", "clone", "--depth", "1", REPO, DEST],
+                         capture_output=True, text=True).stdout)
+os.chdir(DEST)
 print("cwd:", os.getcwd())
 print("scripts exists:", os.path.exists("scripts/deep/eval_riea.py"))
-assert os.path.exists("scripts/deep/eval_riea.py"), "Upload scripts/ to /content/eval/scripts/ first (see cell markdown)."
-# Weights + BEIR/Minari datasets download automatically on first run.
+assert os.path.exists("scripts/deep/eval_riea.py"), "Clone failed — check network / repo name."
+# Weights (HF) + BEIR/Minari datasets download automatically on first run.
 """
 
 def md(text):
