@@ -1,67 +1,72 @@
 {
-  "model": "Cyrax321/riea-r1-small (ONNX FP32, CPU)",
+  "model": "Cyrax321/riea-r1-small (ONNX FP32)",
+  "device": "cuda",
+  "providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
   "subsets": {
     "SciFact": {
-      "recall@1": 0.0459,
-      "precision@1": 0.0533,
-      "recall@5": 0.1148,
-      "precision@5": 0.0267,
-      "recall@10": 0.1584,
-      "precision@10": 0.0183,
-      "ndcg@10": 0.0935,
-      "map@10": 0.0758,
-      "mrr@10": 0.0779,
+      "recall@1": 0.0211,
+      "precision@1": 0.0233,
+      "recall@5": 0.0356,
+      "precision@5": 0.008,
+      "recall@10": 0.0679,
+      "precision@10": 0.008,
+      "ndcg@10": 0.0383,
+      "map@10": 0.0302,
+      "mrr@10": 0.0311,
       "n_queries": 300,
       "subset": "SciFact",
       "n_corpus": 5183,
       "n_queries_total": 300,
       "emb_dim": 384,
-      "doc_encode_s": 308.67,
-      "query_encode_s": 5.11,
+      "doc_encode_s": 26.87,
+      "query_encode_s": 0.53,
       "doc_latency": {
-        "mean_ms": 59.34,
-        "p50_ms": 59.48,
-        "p95_ms": 65.71,
-        "n": 162
+        "mean_ms": 4.36,
+        "p50_ms": 4.34,
+        "p95_ms": 4.48,
+        "n": 21
       },
       "query_latency": {
-        "mean_ms": 17.0,
-        "p50_ms": 16.79,
-        "p95_ms": 23.83,
-        "n": 10
+        "mean_ms": 1.45,
+        "p50_ms": 1.72,
+        "p95_ms": 1.72,
+        "n": 2
       },
-      "peak_rss_mb": 1343584.0
+      "peak_rss_mb": 1679.6
     },
     "NFCorpus": {
-      "recall@1": 0.0076,
-      "precision@1": 0.1207,
-      "recall@5": 0.025,
-      "precision@5": 0.0638,
-      "recall@10": 0.0351,
-      "precision@10": 0.0548,
-      "mrr@10": 0.1578,
-      "ndcg@10": 0.0713,
-      "map@10": 0.1388,
+      "recall@1": 0.0009,
+      "precision@1": 0.0495,
+      "recall@5": 0.0104,
+      "precision@5": 0.0303,
+      "recall@10": 0.0135,
+      "precision@10": 0.0214,
+      "ndcg@10": 0.029,
+      "map@10": 0.0753,
+      "mrr@10": 0.0807,
       "n_queries": 323,
       "subset": "NFCorpus",
       "n_corpus": 3633,
       "n_queries_total": 323,
       "emb_dim": 384,
-      "doc_encode_s": 235.09,
-      "query_encode_s": 1.94,
+      "doc_encode_s": 19.75,
+      "query_encode_s": 0.28,
       "doc_latency": {
-        "mean_ms": 64.47,
-        "p50_ms": 64.18,
-        "p95_ms": 69.7,
-        "n": 114
+        "mean_ms": 4.62,
+        "p50_ms": 4.63,
+        "p95_ms": 4.77,
+        "n": 15
       },
       "query_latency": {
-        "mean_ms": 6.13,
-        "p50_ms": 6.23,
-        "p95_ms": 11.15,
-        "n": 11
+        "mean_ms": 0.77,
+        "p50_ms": 0.84,
+        "p95_ms": 0.84,
+        "n": 2
       },
-      "peak_rss_mb": 1343584.0
+      "peak_rss_mb": 1679.6
     }
   }
 }

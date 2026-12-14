@@ -38,14 +38,17 @@ Excluded: `QwerySmith-1.0`, `1.1`, `1.0-Merged`, `1.1-Merged`, `1.0-GGUF`,
 
 Full write-up: [results/deep/REPORT.md](freemilk://file?path=results/deep/REPORT.md)
 
-| Model | Benchmark | Result | Verdict |
+| Model | Benchmark | Result (T4 unless noted) | Verdict |
 |---|---|---|---|
-| calibron-d1-small | Hopper-v5 closed-loop (authors' protocol, 10 eps) | 3574.0 ± 13.7 vs published 3574.1 ± 14.4 | ✅ Reproduces |
-| calibron-d1-nano | same | 3484.0 ± 294.6 (len 949.6) vs published ~3463 | ✅ Reproduces |
-| riea-r1-small | BEIR SciFact (300 q, 5183 docs) | nDCG@10 0.094, recall@10 0.158 | ❌ ONNX export broken for retrieval |
-| riea-r1-small | BEIR NFCorpus (323 q, 3633 docs) | nDCG@10 0.071, recall@10 0.035 | ❌ same |
-| MIEU-M1-Mini | Structured consolidation (512-tok budget) | schema-valid 3/3, respects Austin→Seattle, supersedes correctly | ✅ Works (needs ≥512 tok; wraps as `[{...}]`) |
-| MIEU-M1-Nano | BEIR retrieval | not finished locally (CPU-bound); conflict probe 1/3 | ⏳ Run on Colab T4 |
+| calibron-d1-small | Hopper-v5 closed-loop (authors' protocol, 10 eps) | **3574.14 ± 14.35** vs published 3574.14 ± 14.35 | ✅ Reproduces exactly |
+| calibron-d1-nano | same | **3462.80 ± 289.91** (len 948.8) vs published 3462.99 ± 289.96 | ✅ Reproduces |
+| MIEU-M1-Nano | BEIR SciFact (300 q, 5183 docs) | **nDCG@10 0.683, recall@10 0.794, recall@1 0.554** | ✅ Retrieval works |
+| MIEU-M1-Nano | BEIR NFCorpus (323 q, 3633 docs) | nDCG@10 0.285, recall@10 0.134, MRR@10 0.491 | ⚠️ Weak subset |
+| MIEU-M1-Nano | Conflict ordering probe (3 cases) | contradiction highest **1/3** | ⚠️ Probe only, no labels ship |
+| riea-r1-small | BEIR SciFact (300 q, 5183 docs) | nDCG@10 0.038, recall@10 0.068 (T4 ONNX FP32) | ❌ Bare ONNX export unusable — use Python `RIAEmbedder` |
+| riea-r1-small | BEIR NFCorpus (323 q, 3633 docs) | nDCG@10 0.029, recall@10 0.014 | ❌ same |
+| MIEU-M1-Mini | Structured consolidation (512-tok, 5 samples, T4) | schema-valid **5/5**, respects Austin→Seattle, supersedes correctly | ✅ Works (needs ≥512 tok; wraps as `[{...}]`) |
+| Calibron open-loop | Minari test windows | skipped on T4 — dataset not downloaded (`download=True` needed) | ⏳ Optional follow-up |
 
 ## Colab (T4 GPU) — fast reruns
 

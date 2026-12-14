@@ -1,6 +1,6 @@
 {
   "model": "Cyrax321/MIEU-M1-Mini (FP16 weights)",
-  "device": "cpu",
+  "device": "cuda",
   "cases": [
     {
       "case": "schema_validity_x3",
@@ -124,7 +124,7 @@
   ],
   "summary": {
     "schema_valid_rate": 1.0,
-    "n_schema_samples": 3,
+    "n_schema_samples": 5,
     "any_respects_move": true,
     "any_supersedes_austin": true
   }

@@ -1,33 +1,94 @@
 {
   "model": "Cyrax321/MIEU-M1-Nano (ONNX FP32)",
-  "device": "cpu",
+  "device": "cuda",
   "providers": [
-    "CoreMLExecutionProvider",
+    "CUDAExecutionProvider",
     "CPUExecutionProvider"
   ],
-  "retrieval": {},
+  "retrieval": {
+    "SciFact": {
+      "recall@1": 0.5543,
+      "precision@1": 0.5867,
+      "recall@5": 0.7366,
+      "precision@5": 0.1647,
+      "recall@10": 0.7937,
+      "precision@10": 0.09,
+      "ndcg@10": 0.6833,
+      "map@10": 0.6494,
+      "mrr@10": 0.6575,
+      "n_queries": 300,
+      "subset": "SciFact",
+      "n_corpus": 5183,
+      "emb_dim": 256,
+      "doc_encode_s": 294.74,
+      "doc_latency": {
+        "mean_ms": 55.86,
+        "p50_ms": 55.84,
+        "p95_ms": 59.04,
+        "n": 21
+      },
+      "query_latency": {
+        "mean_ms": 4.05,
+        "p50_ms": 4.82,
+        "p95_ms": 4.82,
+        "n": 2
+      },
+      "admission_logit_query_mean": 0.1,
+      "admission_logit_query_std": 0.45
+    },
+    "NFCorpus": {
+      "recall@1": 0.0435,
+      "precision@1": 0.4087,
+      "mrr@10": 0.4907,
+      "recall@5": 0.1047,
+      "precision@5": 0.2737,
+      "recall@10": 0.1343,
+      "precision@10": 0.2142,
+      "ndcg@10": 0.2853,
+      "map@10": 0.4434,
+      "n_queries": 323,
+      "subset": "NFCorpus",
+      "n_corpus": 3633,
+      "emb_dim": 256,
+      "doc_encode_s": 206.36,
+      "doc_latency": {
+        "mean_ms": 55.8,
+        "p50_ms": 55.72,
+        "p95_ms": 56.42,
+        "n": 15
+      },
+      "query_latency": {
+        "mean_ms": 1.87,
+        "p50_ms": 2.09,
+        "p95_ms": 2.09,
+        "n": 2
+      },
+      "admission_logit_query_mean": 0.215,
+      "admission_logit_query_std": 0.373
+    }
+  },
   "conflict_probe": {
     "status": "ok (ordering probe, no ground-truth labels shipped)",
     "cases": [
       {
         "turn": "I moved from Austin to Seattle last week.",
-        "match": 0.7057145833969116,
-        "contradiction": 0.4368206262588501,
+        "match": 0.7057141065597534,
+        "contradiction": 0.43682050704956055,
         "unrelated": 0.8162368535995483,
         "contradiction_highest": false
       },
       {
         "turn": "My favorite color is blue now.",
-        "match": 0.1067105233669281,
-        "contradiction": 0.13015566766262054,
-        "unrelated": -0.11048202216625214,
+        "match": 0.10671108961105347,
+        "contradiction": 0.1301557421684265,
+        "unrelated": -0.11048150062561035,
         "contradiction_highest": true
       },
       {
         "turn": "I quit smoking in January.",
-        "match": 0.729749321937561,
-        "contradiction": 0.5615329742431641,
-        "unrelated": 0.9762919545173645,
+        "match": 0.7297493815422058,
+        "contradiction": 0.5615348815917969,
+        "unrelated": 0.9762916564941406,
         "contradiction_highest": false
       }
     ],

@@ -29,11 +29,12 @@ def metric_table(m):
 
 
 def main():
-    L = ["# Deep evaluation report — Cyrax321 models (local, unquantized)",
+    L = ["# Deep evaluation report — Cyrax321 models (unquantized)",
          "",
          "Protocol: frozen public benchmarks, full-corpus retrieval / closed-loop",
-         "rollouts, official metrics, baselines from the model cards. All runs on",
-         "Apple M1 · 8 GB · CPU unless noted. Quantized exports are excluded;",
+         "rollouts, official metrics, baselines from the model cards.",
+         "Latest runs: Colab Tesla T4 (CUDA) — see `device` field in each JSON.",
+         "Earlier local baselines: Apple M1 · 8 GB · CPU. Quantized exports excluded;",
          "Twinkie and all QwerySmith/tui-voice models excluded per request.",
          ""]
 
