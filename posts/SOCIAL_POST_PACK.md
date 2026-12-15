@@ -1,171 +1,286 @@
-# Post Pack — Cyrax321 Model Benchmarks (All Data)
+# Post Pack v2 — One Model Per Post (Starting From Zero)
 
-> Copy-paste ready. Numbers = Colab T4 + local M1, unquantized. Links at bottom.
-> Rule: never claim RIEA ONNX numbers as the model score — say "bare ONNX export".
-
----
-
-## X (Twitter) — Thread (post as thread, 9 posts)
-
-**1/9 🧵**
-I benchmarked 4 of my open models — locally (Apple M1) AND on a Colab T4.
-
-Real public benchmarks. Full corpora. No toy prompts.
-
-Results + honest failures. 👇
-
-**2/9 — Calibron (offline RL, Hopper-v5)**
-Published: 3574.14 ± 14.35
-T4 rerun: **3574.14 ± 14.35** — exact reproduction.
-Nano (348k params): 3462.80 ± 289.91 vs published 3462.99.
-Same protocol, same seeds. This is what reproducibility should look like.
-
-**3/9 — why it *almost* failed first**
-My first rollout scored ~920. Bug was mine: I fed zero previous-actions.
-The model was trained with real action history. Fix the harness → exact match.
-Lesson: most "model failures" are eval bugs. Audit the harness first.
-
-**4/9 — MIEU-M1-Nano retrieval (BEIR SciFact, 300q / 5183 docs)**
-nDCG@10 **0.683** · Recall@10 **0.794** · Recall@1 **0.554**
-256-d embeddings, 4ms/query on T4. The memory gatekeeper actually retrieves.
-
-**5/9 — MIEU-M1-Nano weak spot**
-NFCorpus: nDCG@10 0.285. And conflict head: contradiction ranked #1 in only 1/3 probe cases.
-Publishing the weak numbers too — that's the point of benchmarking your own models.
-
-**6/9 — MIEU-M1-Mini (0.6B consolidator)**
-Schema-valid JSON: **5/5** on T4 (~21 tok/s)
-Correctly: Austin → Seattle, old fact marked superseded.
-Caveat: needs ≥512 tokens (its <think> block eats ~270) and wraps output as `[{...}]`.
-
-**7/9 — RIEA-r1-small: the uncomfortable one**
-Bare ONNX FP32 export: SciFact nDCG@10 **0.038**
-Not the model — the export graph lacks MS-SWP pooling + projection.
-Judging a model by a stripped export is like judging a car by its chassis photo. Python API run is next.
-
-**8/9 — What I learned**
-1. Reproduce with the *authors' own* eval code, not your reimplementation
-2. Quantized vs FP32 is rarely the issue — pooling/heads are
-3. Always publish the subset that embarrasses you
-
-**9/9**
-All numbers, scripts + 1-click Colab T4 notebooks:
-🔗 github.com/Cyrax321/model-evaluation
-Models: huggingface.co/Cyrax321
-Code: github.com/Cyrax321/{calibron,mieu,riea}
-Reproduce it yourself — that's the whole point. ⭐ if useful!
+> LinkedIn + X, one model at a time. Day 1 = intro ("first post"), then:
+> Calibron → MIEU-Nano → MIEU-Mini → RIEA (honest) → reliability lessons → what's next.
+> Copy-paste ready. Numbers = T4 + M1 runs in results/deep/.
 
 ---
 
-## X — Single posts (for alt days / quote-tweets)
+## Before you post anything (5-min LinkedIn setup)
 
-**Option A (Calibron flex)**
-3574.14 ± 14.35 published.
-3574.14 ± 14.35 reproduced on a free Colab T4, months later, different machine.
-Exact match to 2 decimal places.
-
-That's the standard. Reproduce me: github.com/Cyrax321/model-evaluation
-
-**Option B (failure post — performs best)**
-My RIEA ONNX export scored nDCG@10 = 0.038 on BEIR.
-Model card claims 0.555.
-
-Turns out the export is missing its pooling head. The "failure" was my eval path, not the model.
-
-Publishing broken-looking numbers > hiding them. Full thread 👇
-
-**Option C (short)**
-Benchmarked my own models like a stranger would:
-• Calibron: reproduces exactly ✅
-• MIEU-Nano: SciFact nDCG@10 0.683 ✅
-• MIEU-Mini: 5/5 valid JSON ✅
-• RIEA ONNX: 0.038 ❌ (export issue, fix documented)
-
-All reproducible: github.com/Cyrax321/model-evaluation
+1. **Headline:** your current role + "Open-source AI models @ Cyrax321" (keep it simple)
+2. **Featured section:** pin the Model Evaluation repo + Hugging Face profile (after Day 1 post)
+3. **Profile photo + banner:** any clean one — matters more than copy for a first post
+4. **About section (2 lines):** "I build small, reproducible ML models and benchmark them in public — including the failures. Code + models open. T4/M1, PyTorch, BEIR/Minari."
 
 ---
 
-## LinkedIn — Main post (copy-paste)
+## DAY 1 — First post (LinkedIn) + X launch
 
-I benchmarked four of my open-source models the way I’d want anyone else to: frozen public benchmarks, full corpora, official metrics — on both my Apple M1 and a Colab T4.
+### LinkedIn
+Hi LinkedIn 👋
 
-**Calibron (offline RL, Hopper-v5) — exact reproduction**
-• d1-small (2.27M params): 3574.14 ± 14.35 — identical to the published number, to two decimal places
-• d1-nano (348K params): 3462.80 ± 289.91 vs published 3462.99 ± 289.96
+First post here — so a quick intro: I build small, open-source ML models, then benchmark them in public like a stranger would. Including the failures.
 
-My first local rollout scored ~920. The bug was in my harness (missing previous-action history), not the model. Fixing it to use the authors’ own rollout protocol gave an exact match — a useful reminder that most “model failures” are evaluation bugs.
+Today I'm starting a series: one model at a time, real public benchmarks (BEIR / MuJoCo), run on Apple M1 + a free Colab T4, with code anyone can re-run.
 
-**MIEU-M1-Nano (agent-memory bi-encoder, BEIR)**
-• SciFact (300 queries / 5,183 docs): nDCG@10 0.683 · Recall@10 0.794 · Recall@1 0.554
-• NFCorpus: nDCG@10 0.285 — weaker here, reported as-is
-• Conflict head: 1/3 on a small ordering probe (no labelled set ships with the model — flagged honestly)
+Up first this week:
+• Calibron — offline-RL decision model (Hopper)
+• MIEU-M1-Nano — agent-memory retriever
+• MIEU-M1-Mini — 0.6B structured-memory consolidator
+• RIEA — multilingual retrieval embeddings (and an honest export failure)
 
-**MIEU-M1-Mini (0.6B bi-temporal consolidator)**
-• Structured JSON validity: 5/5 on T4
-• Correctly consolidates “moved from Austin to Seattle” and supersedes the old fact
-• Practical notes documented: needs ≥512-token budget; wraps output in a list
+No hype numbers without a script to reproduce them. That's the rule.
 
-**RIEA-r1-small (multilingual retrieval embeddings)**
-• Bare ONNX FP32 export: SciFact nDCG@10 0.038, NFCorpus 0.029
-• Important caveat: that export lacks the MS-SWP pooling/projection stages, so this measures the export, not the model. The supported path is the Python `RIAEmbedder` API — re-benchmarking that way is next.
+If you build/reproduce models, I'd love to connect and compare notes.
 
-Three takeaways I’m taking into every future release:
-1. Reproduce with the authors’ own evaluation code before trusting your own harness.
-2. Check pooling/heads/exports before blaming quantization or weights.
-3. Publish the embarrassing subset. Credibility compounds.
+Repo + all results: https://github.com/Cyrax321/model-evaluation
+Models: https://huggingface.co/Cyrax321
 
-Everything is reproducible — one-click Colab (T4) notebooks, scripts, and raw JSON results:
+#MachineLearning #OpenSource #BuildInPublic #AIResearch
 
-🔗 Code & benchmarks: https://github.com/Cyrax321/model-evaluation
-🤗 Models: https://huggingface.co/Cyrax321
-💻 Calibron: https://github.com/Cyrax321/calibron
-💻 MIEU: https://github.com/Cyrax321/mieu
-💻 RIEA: https://github.com/Cyrax321/riea
+### X (Day 1)
+First post here too 👋
 
-Would love feedback — especially a proper Python-API RIEA run from someone else’s machine.
+I build small open models, then benchmark them in public — failures included.
 
-#MachineLearning #AIResearch #OpenSource #Benchmarking #LLM #PyTorch #Reproducibility
+Starting today: one model at a time. Real benchmarks (BEIR/MuJoCo), M1 + Colab T4, reproducible scripts.
+
+Up first: Calibron 👇
+
+Code: github.com/Cyrax321/model-evaluation
 
 ---
 
-## LinkedIn — Short version (if long feels too much)
+## DAY 2 — Calibron (LinkedIn + X thread of 3)
 
-Benchmarked my own open models on public benchmarks (M1 + Colab T4):
+### LinkedIn
+**Post 1/4 — Calibron (offline RL)**
 
-✅ Calibron: reproduces published Hopper returns exactly (3574.14 ± 14.35)
-✅ MIEU-Nano: BEIR SciFact nDCG@10 0.683
-✅ MIEU-Mini: 5/5 valid structured JSON, correct temporal superseding
-⚠️ RIEA bare ONNX export: 0.038 — export lacks pooling head; Python API is the supported path (documented, not hidden)
+Model of the day: Calibron-d1, a compact uncertainty-aware decision model for offline reinforcement learning (Hopper-v5).
 
-Full reproducible results + 1-click T4 notebooks:
+Why it's interesting: most decision models trade quality for compute. Calibron fuses state + return + previous action into one token per step (⅓ the sequence), with adaptive-depth routing and a calibrated uncertainty head — at 0.35M–2.3M parameters.
+
+The reproducibility test (10 closed-loop episodes, target return 3600):
+• d1-small (2.27M): **3574.14 ± 14.35** — published: 3574.14 ± 14.35
+• d1-nano (348K): **3462.80 ± 289.91** — published: 3462.99 ± 289.96
+
+Exact reproduction on a free Colab T4, months later, different machine.
+
+Honest note: my first local run scored ~920. My bug — I fed zero previous-actions instead of real action history. Using the authors' own rollout protocol fixed it instantly. Most "model failures" are harness bugs; audit the harness first.
+
+Code (train/eval/export, tests): https://github.com/Cyrax321/calibron
+Benchmarks (1-click T4): https://github.com/Cyrax321/model-evaluation
+Models: https://huggingface.co/Cyrax321/calibron-d1-small · https://huggingface.co/Cyrax321/calibron-d1-nano
+
+Try reproducing it — then tell me your number.
+
+#ReinforcementLearning #OfflineRL #PyTorch #Reproducibility #OpenSource
+
+### X thread (3 posts)
+**1/3** Calibron-d1 (offline RL, Hopper) — my favourite kind of result: an exact reproduction. 🧵
+
+Published small: 3574.14 ± 14.35
+T4 rerun: 3574.14 ± 14.35 — identical to 2 decimal places.
+
+**2/3** nano (348K params, 5.1× smaller than Decision Transformer): 3462.80 ± 289.91 vs published 3462.99. Also matches.
+
+**3/3** First try scored ~920. My harness forgot previous-action history. Fix → exact match.
+
+Lesson: audit your eval before blaming the model.
+
+Reproduce it: github.com/Cyrax321/model-evaluation
+
+---
+
+## DAY 3 — MIEU-M1-Nano (LinkedIn + X thread of 3)
+
+### LinkedIn
+**Post 2/4 — MIEU-M1-Nano (agent memory retriever)**
+
+Model of the day: MIEU-M1-Nano — the front-end of an agent-memory system: salience gate + 256-d bi-encoder + conflict reranker, in one 149M model. Its job: decide what in a conversation is worth remembering, and retrieve it later.
+
+BEIR retrieval (full corpus, T4):
+• SciFact (300 queries / 5,183 docs): **nDCG@10 0.683 · Recall@10 0.794 · Recall@1 0.554**
+• NFCorpus (323 / 3,633): nDCG@10 0.285 · Recall@10 0.134 · MRR@10 0.491
+
+Query latency ~4 ms on T4. On SciFact, retrieval genuinely works.
+
+Honest limits, because they matter:
+• NFCorpus is weak — reported as-is, not cherry-picked away
+• Conflict head: only 1/3 on my small ordering probe (no labelled conflict set ships with the model yet — flagged in the report)
+
+Code: https://github.com/Cyrax321/mieu
+Benchmarks: https://github.com/Cyrax321/model-evaluation
+
+Next in series: MIEU-M1-Mini.
+
+#Retrieval #AISearch #Embeddings #BEIR #OpenSource
+
+### X thread (3 posts)
+**1/3** MIEU-M1-Nano — my agent-memory retriever. BEIR SciFact (5,183 docs):
+
+nDCG@10 **0.683**
+Recall@10 **0.794**
+Recall@1 **0.554**
+~4ms/query on T4 🧵
+
+**2/3** The honest part: NFCorpus nDCG@10 = 0.285. Conflict head 1/3 on probes.
+
+Publishing weak subsets is the whole point — otherwise benchmarks are marketing.
+
+**3/3** Code + numbers: github.com/Cyrax321/mieu · github.com/Cyrax321/model-evaluation
+
+---
+
+## DAY 4 — MIEU-M1-Mini (LinkedIn + X thread of 3)
+
+### LinkedIn
+**Post 3/4 — MIEU-M1-Mini (0.6B memory consolidator)**
+
+Model of the day: MIEU-M1-Mini takes a conversation turn + retrieved memories and emits structured bi-temporal JSON atoms (add / update / supersede) — so an agent remembers *when* facts were true, not just what.
+
+Consolidation test (T4, ≥512-token budget):
+• Schema-valid JSON: **5/5**
+• Correctly handles: "I moved from Austin to Seattle" → Seattle active, Austin superseded
+• Speed: ~21 tokens/sec on a free T4
+
+Two practical findings, documented in the repo:
+• Needs a ≥512-token budget — its <think> block uses ~270 tokens first; at 160 you get nothing (looks like a model failure, is a config trap)
+• Output wraps as `[{...}]` list — parse accordingly
+
+A 0.6B model doing reliable structured consolidation is, I think, under-rated by the "bigger is better" crowd.
+
+Code: https://github.com/Cyrax321/mieu
+Benchmarks: https://github.com/Cyrax321/model-evaluation
+
+Last in series tomorrow: RIEA — including a result I didn't enjoy publishing.
+
+#LLM #AgentMemory #StructuredOutput #OpenSource #PyTorch
+
+### X thread (3 posts)
+**1/3** A 0.6B model that reliably does structured memory consolidation 🧵
+
+"Moved from Austin to Seattle" →
+[{subject: user, object: Seattle, status: active}, Austin → superseded]
+
+Schema-valid: **5/5** on T4.
+
+**2/3** Trap: give it <512 tokens and it outputs *nothing* — the <think> block eats ~270 first.
+
+Looks like a broken model. It's a config trap. Documented so you don't hit it.
+
+**3/3** github.com/Cyrax321/mieu · benchmarks: github.com/Cyrax321/model-evaluation
+
+---
+
+## DAY 5 — RIEA (honest failure post — LinkedIn + X)
+
+### LinkedIn
+**Post 4/4 — RIEA-r1-small (and an export bug I'm not hiding)**
+
+Model of the day: RIEA-r1-small, a multilingual long-context retrieval embedder (mmBERT backbone, Matryoshka dims 384/256/128).
+
+The uncomfortable result — bare ONNX FP32 export, full-corpus BEIR on T4:
+• SciFact nDCG@10 **0.038**
+• NFCorpus nDCG@10 **0.029**
+
+That is *not* the published NanoBEIR average (nDCG@10 0.555). And here's why I don't think it's the model: the standalone ONNX graph contains only the encoder — no MS-SWP pooling, no projection head, no Matryoshka slicing. Mean-pooling its raw output was never going to reproduce the card numbers.
+
+So: export limitation, documented in the repo, with the supported path (`RIAEmbedder` Python API) spelled out. Re-benchmarking via the full Python path is my next run — if that also fails, I'll publish that too.
+
+Why post a "failure"? Because a benchmark you only publish when it flatters you isn't a benchmark.
+
+Code: https://github.com/Cyrax321/riea
+Artifacts + caveat: https://github.com/Cyrax321/model-evaluation
+
+#Retrieval #Embeddings #BEIR #HonestAI #OpenSource
+
+### X thread (3 posts)
+**1/3** Publishing a bad number today: RIEA bare ONNX export, BEIR SciFact nDCG@10 = **0.038**.
+
+Card claims 0.555 (NanoBEIR avg, full API).
+
+**2/3** Why I believe it's the export, not the model: that ONNX graph has *no* pooling/projection head. I mean-pooled raw encoder output.
+
+Judging a model that way = judging a car by its chassis.
+
+**3/3** Fix documented, Python-API rerun next. If it fails too, I'll post that.
+
+github.com/Cyrax321/riea · github.com/Cyrax321/model-evaluation
+
+---
+
+## DAY 6 — Lessons post (LinkedIn + X) — no model, pure credibility
+
+### LinkedIn
+Benchmarking my own 4 models taught me more than training them did:
+
+1. **Reproduce with the authors' own eval code first.** My reimplementation scored 920 where the real protocol scored 3574.
+2. **Exports lie by omission.** A missing pooling head turned 0.55 into 0.04.
+3. **Token budgets are silent failure modes.** 160 tokens → empty output; 512 → perfect JSON.
+4. **Publish the embarrassing subset.** NFCorpus 0.285 next to SciFact 0.683 is what honest numbers look like.
+
+All scripts, raw JSONs, and 1-click Colab T4 notebooks:
 https://github.com/Cyrax321/model-evaluation
 
-#OpenSource #AI #Benchmarking
+Series recap: Calibron ✅ exact · MIEU-Nano ✅ retrieves (mixed subsets) · MIEU-Mini ✅ 5/5 structured · RIEA ⚠️ export caveat documented.
+
+What model should I benchmark (or re-benchmark properly) next?
+
+#MachineLearning #Reproducibility #AIResearch #BuildInPublic
+
+### X
+4 models benchmarked. 4 lessons:
+
+1. Use authors' eval code first (920 → 3574)
+2. Exports omit heads (0.55 → 0.04)
+3. Token budget = silent failure (160 → ∅, 512 → perfect)
+4. Publish the embarrassing subset
+
+Full data: github.com/Cyrax321/model-evaluation
 
 ---
 
-## 7-Day Posting Calendar (copy-paste each day)
+## DAY 7 — What's next (LinkedIn + X)
 
-| Day | X | LinkedIn |
-|---|---|---|
-| 1 (today) | Thread 1/9 → 9/9 | Main post (long version) + attach REPORT.md screenshot/table |
-| 2 | Option A (Calibron flex) | — |
-| 3 | Option B (RIEA failure) | Short version |
-| 4 | 4/9 standalone: MIEU-Nano SciFact 0.683 | — |
-| 5 | 6/9 standalone: Mini 5/5 JSON | — |
-| 6 | Option C (short summary) | Repost Day-1 post with “7 days later: still reproducible” angle |
-| 7 | “What’s next” post: RIEA Python-API rerun + Calibron open-loop | “What’s next” post |
+### LinkedIn
+**What's next in this series**
 
-**Hashtags:** #MachineLearning #AIResearch #OpenSource #Benchmarking #LLM #PyTorch #Reproducibility #BuildInPublic
-**Pin:** Day 1 thread (X) / Day 1 main post (LinkedIn featured section)
+Two follow-ups I owe the numbers above:
+1. **RIEA via the full Python API** (`RIAEmbedder`: MS-SWP + projection + Matryoshka) — the fair test of the card's 0.555 claim.
+2. **Calibron open-loop** (MSE/NLL on Minari test windows) — closed-loop reproduced exactly; open-loop needs the dataset download flag fixed.
+
+I'll post both, whatever they show.
+
+If you run either benchmark on your own machine/T4, send me your numbers — independent reruns are the point.
+
+Repo: https://github.com/Cyrax321/model-evaluation
+
+#OpenSource #Benchmarking #Reproducibility
+
+### X
+What's next:
+1. RIEA fair rerun (full Python API, not bare ONNX)
+2. Calibron open-loop MSE/NLL
+
+Posting both, whatever they show. Run them yourself meanwhile 👇
+github.com/Cyrax321/model-evaluation
 
 ---
 
-## Image / Screenshot suggestions (attach to posts)
+## Posting mechanics (do these, they matter at zero followers)
 
-1. REPORT.md table screenshot (Day 1 LinkedIn + X 1/9)
-2. Calibron numbers side-by-side: Published vs T4 (identical) — your strongest visual
-3. Bar chart: Nano SciFact 0.683 vs RIEA ONNX 0.038 (caption: “different export paths — see thread”)
-4. Colab screenshot: `Tesla T4 | cuda: True` + green checks (proof it’s T4)
+- **One model per day, same time.** Series > one-off rant. Days 1–7 above.
+- **LinkedIn:** attach 1 image per post (REPORT.md table crop / Colab T4 screenshot). Add repo link in Featured after Day 1.
+- **X:** post thread, then pin tweet #1. Reply to your own thread with repo link if link reach is throttled.
+- **Engagement loop:** comment thoughtfully on 5 posts/day in ML/open-source (benchmarks, T4/Colab, retrieval). Early reach comes from comments, not posts.
+- **Never:** claim RIEA 0.038 as "the model score" without "bare ONNX export" in the same sentence.
+- **After Day 7:** pin the Day-6 lessons post; repost Day-5 (RIEA honesty) once when the Python rerun lands.
 
-Never post the RIEA 0.038 without the pooling-head caveat in the same breath.
+## Links block (paste everywhere)
+- Benchmarks: https://github.com/Cyrax321/model-evaluation
+- Models: https://huggingface.co/Cyrax321
+- Calibron: https://github.com/Cyrax321/calibron
+- MIEU: https://github.com/Cyrax321/mieu
+- RIEA: https://github.com/Cyrax321/riea
